@@ -11,6 +11,7 @@ import MySlots from "./pages/MySlots";
 import DoctorAppointments from "./pages/DoctorAppointment";
 import DoctorProfile from "./pages/DoctorProfile";
 import MyAppointmentsPage from "./pages/MyAppointment";
+import UserProfilePage from "./pages/UserPage";
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
           />
           <Route path="/doctors/doctor-profile" element={<DoctorProfile />} />
           <Route path="/my-appointments" element={<MyAppointmentsPage />} />
+          <Route path="/my-profile" element={<UserProfilePage />} />
         </Route>
       </Routes>
     </div>

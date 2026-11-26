@@ -231,3 +231,56 @@ export interface MyAppointmentsProps {
   onPay?: (id: string) => void;
   onCancel?: (id: string) => void;
 }
+
+type Gender = "male" | "female";
+
+export interface User {
+  _id: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone?: string | null;
+  address?: string | null;
+  gender?: Gender | null;
+  birthday?: string | null;
+  avatar: string;
+  isVerified: boolean;
+}
+
+export interface UpdateUserPayload {
+  first_name?: string;
+  last_name?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  gender?: Gender | null;
+  birthday?: string;
+  avatar?: File;
+}
+
+export interface UserFormValues {
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone: string;
+  address: string;
+  gender: Gender | "";
+  birthday: string;
+}
+
+export type UserFormErrors = Partial<
+  Record<keyof UserFormValues | "avatar", string>
+>;
+
+export interface UserProfileProps {
+  user?: User | null;
+  isLoading: boolean;
+  error?: string | null;
+  onSave?: (payload: UpdateUserPayload) => Promise<void> | void;
+}
+
+export interface UserEditFormProps {
+  user: User;
+  onSave: (payload: UpdateUserPayload) => Promise<void> | void;
+  onCancel: () => void;
+}
